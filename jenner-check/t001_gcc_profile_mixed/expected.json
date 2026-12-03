@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-12-03T17:05:51.886811Z",
+  "_captured_run_id": "r_1c91aa5f80854c0b9490b9458ed7ec68",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set DAP.GCC has 44 observations and 4 variables.",
+    "NOTE: There were 44 observations read from the data set DAP.GCC.",
+    "NOTE: The data set DAP.GCC_BINNED has 44 observations and 6 variables.",
+    "NOTE: There were 44 observations read from the data set DAP.GCC_BINNED.",
+    "NOTE: The data set WORK.GCC_BINNED_UPDATED has 44 observations and 6 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

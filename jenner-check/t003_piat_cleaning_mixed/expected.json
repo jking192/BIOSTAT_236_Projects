@@ -1,0 +1,23 @@
+{
+  "_captured_at": "2026-12-03T17:05:58.505128Z",
+  "_captured_run_id": "r_ecd349436e57410c98eb21938838caf5",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set FDAP.NEW_DATA has 16 observations and 14 variables.",
+    "NOTE: The data set FDAP.INCOME has 16 observations and 2 variables.",
+    "NOTE: There were 16 observations read from the data set FDAP.NEW_DATA.",
+    "NOTE: There were 16 observations read from the data set FDAP.INCOME.",
+    "NOTE: The data set FDAP.NEW_DATA_FINAL has 16 observations and 15 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "The variable parent_speak_other_lang in the DROP, KEEP, or RENAME list has never been referenced."
+    ]
+  }
+}

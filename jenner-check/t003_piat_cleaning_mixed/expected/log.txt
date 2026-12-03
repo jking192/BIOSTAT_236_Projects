@@ -1,0 +1,359 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          ods graphics off; /* skip diagnostic plot files; the listing is what the bundle pins */
+NOTE: ODS Graphics is OFF.
+3
+4          options nocenter validvarname=any;
+NOTE: Option VALIDVARNAME changed to ANY.
+5
+6          libname fdap "%sysfunc(pathname(work))";
+NOTE: Library FDAP assigned path=/tmp/work/r_ecd349436e57410c98eb21938838caf5/work/81053cb5-69b8-40c9-9aa2-b40aa98af644.
+7
+8          *---Read in space-delimited ascii file (default.dat rows, inlined);
+9          data fdap.new_data;
+10         infile datalines lrecl=63 missover DSD DLM=' ' print;
+11         input
+12           R0000100
+13           R0536300
+14           R0536401
+15           R0536402
+16           R0551500
+17           R1194100
+18           R1200400
+19           R1235800
+20           R1318200
+21           R1482600
+22           R3961900
+23           R3989200
+24           R5473700
+25           R5821400
+26           R7237400
+27           R9701700
+28           S1552700
+29         ;
+30         array nvarlist _numeric_;
+31
+32           label R0000100 = "ID";
+33           label R0536300 = "Sex";
+34           label R0551500 = "Parent born in US";
+35           label R1194100 = "Baseline Age";
+36           label R1200400 = "Region";
+37           label R1318200 = "CV_PIAT_STANDARD_UPD 1997";
+38           label R1482600 = "Race/ethnicity";
+39           label R3961900 = "CV_PIAT_STANDARD_UPD 1999";
+40           label R3989200 = "CV_PIAT_STANDARD_UPD 1998";
+41           label R5473700 = "CV_PIAT_STANDARD_SCORE 2000";
+42           label R7237400 = "CV_PIAT_STANDARD_SCORE 2001";
+43           label R9701700 = "Primary Reading Language is English";
+44           label S1552700 = "CV_PIAT_STANDARD_SCORE 2002";
+45
+46          RENAME
+47           R0000100 = id
+48           R0536300 = Sex
+49           R0551500 = parent_born_in_US
+50           R1194100 = age_at_baseline
+51           R1200400 = region
+52           R1318200 = PIAT_0
+53           R1482600 = Race_Ethnicity
+54           R3961900 = PIAT_2
+55           R3989200 = PIAT_1
+56           R5473700  = PIAT_3
+57           R5821400 = born_in_US
+58           R7237400 = PIAT_4
+59           R9701700 = English_primary_reading
+60           S1552700 = PIAT_5
+61         ;
+62
+63         keep id
+64           Sex
+65            parent_born_in_US
+66            parent_speak_other_lang
+67            age_at_baseline
+68           region
+69            PIAT_0
+70            Race_Ethnicity
+71            PIAT_2
+72            PIAT_1
+73            PIAT_3
+74            born_in_US
+75            PIAT_4
+76            English_primary_reading
+77            PIAT_5;
+78         datalines;
+95         ;
+96         run;
+NOTE: DATA FDAP.NEW_DATA
+
+NOTE: Processing inline DATALINES (16 lines)
+WARNING: The variable parent_speak_other_lang in the DROP, KEEP, or RENAME list has never been referenced.
+
+NOTE: The data set FDAP.NEW_DATA has 16 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+97
+98         data fdap.income;
+99         infile datalines lrecl=31 missover DSD DLM=' ' print;
+100        input
+101          R0000100
+102          R02
+103          R03
+104          R04
+105          R1204500
+106        ;
+107         RENAME
+108          R0000100 = id
+109          R1204500 = gross_income;
+110        drop
+111         R02
+112          R03
+113          R04;
+114        datalines;
+131        ;
+132        run;
+NOTE: DATA FDAP.INCOME
+
+NOTE: Processing inline DATALINES (16 lines)
+
+NOTE: The data set FDAP.INCOME has 16 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+133
+134        proc sort data = fdap.new_data;
+135        by id;
+136        proc sort data = fdap.income;
+NOTE: PROC SORT data=FDAP.NEW_DATA
+
+NOTE: There were 16 observations read from the data set FDAP.NEW_DATA.
+NOTE: The data set FDAP.NEW_DATA has 16 observations and 14 variables.
+NOTE: PROC SORT statement used.
+137        by id;
+138        data fdap.new_data_final;
+NOTE: PROC SORT data=FDAP.INCOME
+
+NOTE: There were 16 observations read from the data set FDAP.INCOME.
+NOTE: The data set FDAP.INCOME has 16 observations and 2 variables.
+NOTE: PROC SORT statement used.
+139        merge fdap.new_data fdap.income;
+140         by id;
+141        keep ID
+142          Sex
+143           parent_born_in_US
+144           age_at_baseline
+145          region
+146           PIAT_0
+147           Race_Ethnicity
+148           PIAT_2
+149           PIAT_1
+150           PIAT_3
+151           born_in_US
+152           PIAT_4
+153           English_primary_reading
+154           PIAT_5
+155           gross_income;
+156           if PIAT_0 < 0 OR PIAT_1 < 0  then delete;
+157        run;
+NOTE: DATA FDAP.NEW_DATA_FINAL
+
+
+NOTE: There were 16 observations read from the data set FDAP.NEW_DATA.
+NOTE: There were 16 observations read from the data set FDAP.INCOME.
+NOTE: The data set FDAP.NEW_DATA_FINAL has 16 observations and 15 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+158        proc sort data = fdap.new_data_final;
+159        by id;
+160        proc print data = fdap.new_data_final;
+NOTE: PROC SORT data=FDAP.NEW_DATA_FINAL
+
+NOTE: There were 16 observations read from the data set FDAP.NEW_DATA_FINAL.
+NOTE: The data set FDAP.NEW_DATA_FINAL has 16 observations and 15 variables.
+NOTE: PROC SORT statement used.
+161        run;
+NOTE: PROC PRINT data=FDAP.NEW_DATA_FINAL
+
+NOTE: PROC PRINT completed: 16 observations printed, 15 variables
+
+NOTE: There were 16 observations read from the data set FDAP.NEW_DATA_FINAL.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+162        proc transpose data = fdap.new_data_final out = fdap.analysis_data prefix = PIAT;
+163        by id;
+164        var PIAT_0 PIAT_1 PIAT_2 PIAT_3 PIAT_4 PIAT_5;
+165        run;
+NOTE: PROC TRANSPOSE data=FDAP.NEW_DATA_FINAL
+
+NOTE: The data set FDAP.ANALYSIS_DATA has 96 observations and 4 variables.
+166
+167        data fdap.almost_cleaned;
+168        merge fdap.analysis_data fdap.new_data_final;
+169        by id;
+170        rename PIAT1 = PIAT_score;
+171        years_since_baseline = input(substr(_name_, 6, 1), 1.);
+172        drop _name_ _label_ PIAT_0 PIAT_1 PIAT_2 PIAT_3 PIAT_4 PIAT_5;
+173        run;
+NOTE: DATA FDAP.ALMOST_CLEANED
+
+
+NOTE: There were 96 observations read from the data set FDAP.ANALYSIS_DATA.
+NOTE: There were 16 observations read from the data set FDAP.NEW_DATA_FINAL.
+NOTE: The data set FDAP.ALMOST_CLEANED has 96 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+174
+175        data fdap.cleaned;
+176        	set fdap.almost_cleaned;
+177        	if PIAT_score <= 10 then delete;
+178        	if parent_born_in_US < 0 then delete;
+179        	if english_primary_reading <1 then delete;
+180        	if region < 1 then delete;
+181        	if gross_income < 0 then delete;
+182        	if gross_income < 10000 then income_cat = 1;
+183        	if gross_income < 50000 and gross_income >= 10000 then income_cat = 2;
+184        	if gross_income < 100000 and gross_income >= 50000 then income_cat = 3;
+185        	if gross_income >=100000 then income_cat = 4;
+186        	rename years_since_baseline = time;
+187        run;
+NOTE: DATA FDAP.CLEANED
+
+
+NOTE: There were 96 observations read from the data set FDAP.ALMOST_CLEANED.
+NOTE: The data set FDAP.CLEANED has 96 observations and 12 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+188        proc freq data = fdap.cleaned nlevels;
+189        	table id;
+190        	table PIAT_score;
+191        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+192        proc sql;
+193        	create table count as select count (*) as Number_of_Observations from fdap.cleaned;
+194        	create table y as select count(unique(ID)) as Number_of_Subjects from fdap.cleaned ;
+195        quit;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.COUNT created, with 1 rows and 1 columns.
+NOTE: Table WORK.Y created, with 1 rows and 1 columns.
+NOTE: PROC SQL statement used.
+196        proc print data = count; run;
+NOTE: PROC PRINT data=WORK.COUNT
+
+NOTE: PROC PRINT completed: 1 observations printed, 1 variables
+
+NOTE: There were 1 observations read from the data set WORK.COUNT.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+197        proc print data = y; run;
+NOTE: PROC PRINT data=WORK.Y
+
+NOTE: PROC PRINT completed: 1 observations printed, 1 variables
+
+NOTE: There were 1 observations read from the data set WORK.Y.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+198        proc univariate data=fdap.cleaned normal;
+199        		VAR PIAT_score;
+200        		run;
+NOTE: PROC UNIVARIATE
+201
+202        *Emperical within-residuals;
+203        proc means data = fdap.cleaned NWAY;
+204        	class id;
+205        	var PIAT_score;
+206        	output OUT = means  (drop = _TYPE_ _FREQ_) mean = mean_score;
+207        run;
+NOTE: PROC MEANS
+NOTE: Output dataset WORK.MEANS has 16 observations and 2 variables.
+NOTE: PROC MEANS statement used.
+208
+209        proc sort data = fdap.cleaned;
+210        	by id;
+211        run;
+NOTE: PROC SORT data=FDAP.CLEANED
+
+NOTE: There were 96 observations read from the data set FDAP.CLEANED.
+NOTE: The data set FDAP.CLEANED has 96 observations and 12 variables.
+NOTE: PROC SORT statement used.
+212
+213        data fdap_plot;
+214        	merge means fdap.cleaned;
+215        	by id;
+216        	residual = PIAT_score - mean_score;
+217        run;
+NOTE: DATA WORK.FDAP_PLOT
+
+
+NOTE: There were 16 observations read from the data set WORK.MEANS.
+NOTE: There were 96 observations read from the data set FDAP.CLEANED.
+NOTE: The data set WORK.FDAP_PLOT has 96 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+218
+219        * Model Selection;
+220
+221        proc mixed data = fdap.cleaned method = reml;
+222        	class id;
+223        	model PIAT_score = time/s;
+224        	random intercept /subject = id type = un;
+225        run;
+NOTE: PROC MIXED data=FDAP.CLEANED
+
+226        proc mixed data = fdap.cleaned method = reml;
+227        	class id;
+228        	model PIAT_score = time time*time/s;
+229        	random intercept /subject = id type = un;
+230        run;
+NOTE: PROC MIXED data=FDAP.CLEANED
+
+231        proc mixed data = fdap.cleaned method = reml;
+232        	class id sex;
+233        	model PIAT_score = time time*time time*time*time sex sex*time/s;
+234        	random intercept /subject = id type = un;
+235        run;
+NOTE: PROC MIXED data=FDAP.CLEANED
+
+236        proc mixed data = fdap.cleaned method = reml;
+237        	class id sex race_ethnicity income_cat;
+238        	model PIAT_score = time time*time time*time*time race_ethnicity income_cat sex  /s;
+239        	random intercept /subject = id type = un;
+240        run;
+NOTE: PROC MIXED data=FDAP.CLEANED
+
+241
+242        * Colinearity test;
+243        data multico;
+244        	set fdap.cleaned;
+245        	if sex = 1 then gen_m = 1; else gen_m = 0;
+246        	if income_cat = 2 then income_2 =1; else income_2 = 0;
+247        	if income_cat = 3 then income_3 = 1; else income_3 = 0;
+248        	if income_cat = 4 then income_4 = 1; else income_4 = 0;
+249        	if race_ethnicity = 1 then black = 1; else black = 0;
+250        	if race_ethnicity = 2 then hispanic = 1; else hispanic = 0;
+251        	if race_ethnicity = 3 then mixed = 1; else mixed = 0;
+252        run;
+NOTE: DATA WORK.MULTICO
+
+
+NOTE: There were 96 observations read from the data set FDAP.CLEANED.
+NOTE: The data set WORK.MULTICO has 96 observations and 19 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+253        proc reg data = multico;
+254        	var PIAT_score black hispanic mixed income_2 income_3 income_4;
+255        	model PIAT_score = black hispanic mixed income_2 income_3 income_4 /vif;
+256        run;
+NOTE: PROC REG data=WORK.MULTICO
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Model is not full rank for model MODEL1. Estimates for the following parameters are set to 0 and their degrees of freedom reported as 0:
+NOTE:   mixed = 0

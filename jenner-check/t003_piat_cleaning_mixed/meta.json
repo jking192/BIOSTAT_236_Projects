@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_piat_cleaning_mixed",
+  "source_file": "Final_Data_Analysis_Project/Analysis.sas",
+  "source_blob_sha": "90492aabed219c7a81443fa8abb10a321f0b9b98",
+  "source_commit": "209afca50a3584f594279b2df2122a84a98e17d4",
+  "notes": "NLSY97 PIAT pipeline: data_clean.sas and income.sas data steps (16 respondents inlined from default.dat/income.dat), merge/transpose/clean from Analysis.sas, PROC MIXED model selection and PROC REG collinearity check. Format statements referencing formats not defined in the repo and the gplot/sgplot/surveyselect sections are omitted."
+}

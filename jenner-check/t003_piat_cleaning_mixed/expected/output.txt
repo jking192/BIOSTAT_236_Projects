@@ -1,0 +1,630 @@
+The Jenner System                                                                 17:05 Thursday, December 3, 2026     1
+
+                parent_                                                           born_         English_
+                 born_    age_at_          PIAT_    Race_    PIAT_  PIAT_  PIAT_   in_   PIAT_  primary_  PIAT_  gross_
+Obs   id   Sex   in_US   baseline  region    0    Ethnicity    2      1      3      US     4     reading    5    income
+
+  1  1151   2      1        12        1     110       4       102     95    108     1     112       1      104    35600
+  2  1773   2      1        12        2      96       4       110     93    110     1     115       1      108    50000
+  3  1994   1      0        12        4     114       4       123    117    122     0     140       1      129    44188
+  4  2330   1      1        12        1     118       4       118    119    131     1     130       1      139   130000
+  5  3561   2      1        12        3     103       4       108    104    107     1     108       1      114    77610
+  6  3901   2      1        12        3      97       4       106     99    107     1     103       1      101    17000
+  7  5217   2      1        12        2      88       4        55    111     93     1      55       1      114    29100
+  8  5510   1      1        12        2      83       4        75     90     90     1     120       1       95    45100
+  9  5546   1      1        12        2     110       4       104    108    116     1     115       1      116    87600
+ 10  5671   1      1        12        3      92       4       113     96    109     1     106       1      117    91600
+ 11  5700   2      1        12        3      90       4        85     84     93     1      75       2       90    17500
+ 12  6306   2      1        12        4      76       4        82     55     77     1      71       1       74     5640
+ 13  6906   2      1        13        2      88       1        78     79     76     1      79       1       83     5950
+ 14  8612   1      1        12        3      98       2       101     96     94     1      88       1       93     6300
+ 15  8614   1      0        12        3     122       2       119    126    111     0     118       2      119    30000
+ 16  8909   1      0        12        4      98       2        95     90     90     0     106       1      105    35000
+
+
+The Jenner System                                                                 17:05 Thursday, December 3, 2026     2
+
+The FREQ Procedure
+
+Number of Variable Levels
+
+Variable                 Levels
+--------------------------------
+ID                           16
+PIAT_score                   50
+
+
+                           ID
+
+                                 Cumulative    Cumulative
+id      Frequency     Percent     Frequency      Percent
+---------------------------------------------------------
+1151           6        6.25             6         6.25
+1773           6        6.25            12        12.50
+1994           6        6.25            18        18.75
+2330           6        6.25            24        25.00
+3561           6        6.25            30        31.25
+3901           6        6.25            36        37.50
+5217           6        6.25            42        43.75
+5510           6        6.25            48        50.00
+5546           6        6.25            54        56.25
+5671           6        6.25            60        62.50
+5700           6        6.25            66        68.75
+6306           6        6.25            72        75.00
+6906           6        6.25            78        81.25
+8612           6        6.25            84        87.50
+8614           6        6.25            90        93.75
+8909           6        6.25            96       100.00
+
+                                       Cumulative    Cumulative
+PIAT_score    Frequency     Percent     Frequency      Percent
+---------------------------------------------------------------
+        55           3        3.13             3         3.13
+        71           1        1.04             4         4.17
+        74           1        1.04             5         5.21
+        75           2        2.08             7         7.29
+        76           2        2.08             9         9.38
+        77           1        1.04            10        10.42
+        78           1        1.04            11        11.46
+        79           2        2.08            13        13.54
+        82           1        1.04            14        14.58
+        83           2        2.08            16        16.67
+        84           1        1.04            17        17.71
+        85           1        1.04            18        18.75
+        88           3        3.13            21        21.88
+        90           6        6.25            27        28.13
+        92           1        1.04            28        29.17
+        93           4        4.17            32        33.33
+        94           1        1.04            33        34.38
+        95           3        3.13            36        37.50
+        96           3        3.13            39        40.63
+        97           1        1.04            40        41.67
+        98           2        2.08            42        43.75
+        99           1        1.04            43        44.79
+       101           2        2.08            45        46.88
+       102           1        1.04            46        47.92
+       103           2        2.08            48        50.00
+       104           3        3.13            51        53.13
+       105           1        1.04            52        54.17
+       106           3        3.13            55        57.29
+       107           2        2.08            57        59.38
+       108           5        5.21            62        64.58
+       109           1        1.04            63        65.63
+       110           4        4.17            67        69.79
+       111           2        2.08            69        71.88
+       112           1        1.04            70        72.92
+       113           1        1.04            71        73.96
+       114           3        3.13            74        77.08
+       115           2        2.08            76        79.17
+       116           2        2.08            78        81.25
+       117           2        2.08            80        83.33
+       118           3        3.13            83        86.46
+       119           3        3.13            86        89.58
+       120           1        1.04            87        90.63
+       122           2        2.08            89        92.71
+       123           1        1.04            90        93.75
+       126           1        1.04            91        94.79
+       129           1        1.04            92        95.83
+       130           1        1.04            93        96.88
+       131           1        1.04            94        97.92
+       139           1        1.04            95        98.96
+       140           1        1.04            96       100.00
+
+The Jenner System                                                                 17:05 Thursday, December 3, 2026     3
+
+        Number_of_
+Obs    Observations
+
+ 1          96
+
+
+The Jenner System                                                                 17:05 Thursday, December 3, 2026     4
+
+        Number_
+          of_
+Obs    Subjects
+
+ 1        16
+
+
+The Jenner System                                                                 17:05 Thursday, December 3, 2026     5
+
+The UNIVARIATE Procedure
+Variable:  PIAT_score
+
+Moments
+
+N                          96    Sum Weights                 96
+Mean               100.989583    Sum Observations          9695
+Std Deviation      17.4371019    Variance            304.052522
+Skewness            -0.381693    Kurtosis            0.17438427
+Uncorrected SS        1007979    Corrected SS        28884.9896
+Coeff Variation    17.2662381    Std Error Mean      1.77966676
+
+
+Basic Statistical Measures
+ 
+    Location                    Variability
+
+Mean     100.9896     Std Deviation           17.43710
+Median   103.5000     Variance               304.05252
+Mode      90.0000     Range                   85.00000
+                      Interquartile Range     24.00000
+
+
+Tests for Location: Mu0=0
+ 
+Test           -Statistic-    -----p Value------
+
+Student's t    t  56.74634    Pr > |t|    <.0001
+Sign           M        48    Pr >= |M|   <.0001
+Signed Rank    S      2328    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.981462    Pr < W       0.1930
+                              Kolmogorov-Smirnov    D     0.071408    Pr > D      >0.1500
+                              Cramer-von Mises      W-Sq  0.072027    Pr > W-Sq   >0.2500
+                              Anderson-Darling      A-Sq  0.469449    Pr > A-Sq    0.2464
+
+Quantiles (Definition 5)
+
+Level       Quantile
+----------  --------
+100% Max       140.0
+99%            140.0
+95%            129.0
+90%            120.0
+75% Q3         114.0
+50% Median     103.5
+25% Q1          90.0
+10%             77.0
+5%              74.0
+1%              55.0
+0% Min          55.0
+
+         Extreme Observations         
+
+      Lowest             Highest
+   Value       Obs     Value       Obs
+--------  --------  --------  --------
+      55        68       129        18
+      55        41       130        23
+      55        39       131        22
+      71        71       139        24
+      74        72       140        17
+
+
+The Jenner System                                                                 17:05 Thursday, December 3, 2026     6
+
+The MEANS Procedure
+
+Analysis Variable : PIAT_score
+
+                  N
+          ID    Obs     N            Mean         Std Dev         Minimum         Maximum
+-----------------------------------------------------------------------------------------
+        1151      6     6     105.1666667       6.2102067      95.0000000     112.0000000
+
+        1773      6     6     105.3333333       8.7559504      93.0000000     115.0000000
+
+        1994      6     6     124.1666667       9.3255920     114.0000000     140.0000000
+
+        2330      6     6     125.8333333       8.7958323     118.0000000     139.0000000
+
+        3561      6     6     107.3333333       3.8815804     103.0000000     114.0000000
+
+        3901      6     6     102.1666667       3.9200340      97.0000000     107.0000000
+
+        5217      6     6      86.0000000      26.0153801      55.0000000     114.0000000
+
+        5510      6     6      92.1666667      15.3025052      75.0000000     120.0000000
+
+        5546      6     6     111.5000000       4.9699095     104.0000000     116.0000000
+
+        5671      6     6     105.5000000       9.7313925      92.0000000     117.0000000
+
+        5700      6     6      86.1666667       6.4316924      75.0000000      93.0000000
+
+        6306      6     6      72.5000000       9.3112835      55.0000000      82.0000000
+
+        6906      6     6      80.5000000       4.3243497      76.0000000      88.0000000
+
+        8612      6     6      95.0000000       4.4721360      88.0000000     101.0000000
+
+        8614      6     6     119.1666667       4.9564772     111.0000000     126.0000000
+
+        8909      6     6      97.3333333       7.0332543      90.0000000     106.0000000
+-----------------------------------------------------------------------------------------
+
+
+The Jenner System                                                                 17:05 Thursday, December 3, 2026     7
+
+The Mixed Procedure
+           Model Information           
+
+Data Set                   FDAP.CLEANED
+Dependent Variable           PIAT_score
+Covariance Structure       Unstructured
+Subject Effect                       ID
+Estimation Method                  REML
+Residual Variance Method        Profile
+Fixed Effects SE Method     Model-Based
+Degrees of Freedom Method   Containment
+
+                                      Class Level Information                                      
+
+Class       Levels  Values                                                                         
+--------  --------  -------------------------------------------------------------------------------
+ID              16  1151 1773 1994 2330 3561 3901 5217 5510 5546 5671 5700 6306 6906 8612 8614 8909
+
+            Dimensions            
+
+Covariance Parameters            2
+Columns in X                     2
+Columns in Z per Subject         1
+Subjects                        16
+Max Obs per Subject              6
+
+         Number of Observations          
+
+Number of Observations Read            96
+Number of Observations Used            96
+Number of Observations Not Used         0
+
+                 Iteration History                 
+
+Iteration  Evaluations  -2 Res Log Like   Criterion
+---------  -----------  ---------------  ----------
+        0            1     813.05684079            
+        1            1     742.12365590  0.00000000
+
+Convergence criteria met.
+
+
+Covariance Parameter Estimates
+
+Cov Parm  Subject   Estimate
+--------  --------  --------
+UN(1,1)   id          217.90
+Residual             91.1818
+
+          Fit Statistics          
+
+Statistic                    Value
+------------------------  --------
+-2 Res Log Likelihood        742.1
+AIC (Smaller is Better)      746.1
+AICC (Smaller is Better)     746.3
+BIC (Smaller is Better)      747.7
+
+Null Model Likelihood Ratio Test
+
+      DF  Chi-Square  Pr > ChiSq
+--------  ----------  ----------
+       1       70.93      <.0001
+
+                   Solution for Fixed Effects                    
+
+Effect     Estimate  Standard Error        DF   t Value  Pr > |t|
+---------  --------  --------------  --------  --------  --------
+Intercept   97.0298          4.0748        15     23.81    <.0001
+time         1.5839          0.5707        79      2.78    0.0069
+
+         Type 3 Tests of Fixed Effects          
+
+Effect      Num DF    Den DF   F Value    Pr > F
+--------  --------  --------  --------  --------
+time             1        79      7.70    0.0069
+
+The Jenner System                                                                 17:05 Thursday, December 3, 2026     8
+
+The Mixed Procedure
+           Model Information           
+
+Data Set                   FDAP.CLEANED
+Dependent Variable           PIAT_score
+Covariance Structure       Unstructured
+Subject Effect                       ID
+Estimation Method                  REML
+Residual Variance Method        Profile
+Fixed Effects SE Method     Model-Based
+Degrees of Freedom Method   Containment
+
+                                      Class Level Information                                      
+
+Class       Levels  Values                                                                         
+--------  --------  -------------------------------------------------------------------------------
+ID              16  1151 1773 1994 2330 3561 3901 5217 5510 5546 5671 5700 6306 6906 8612 8614 8909
+
+            Dimensions            
+
+Covariance Parameters            2
+Columns in X                     3
+Columns in Z per Subject         1
+Subjects                        16
+Max Obs per Subject              6
+
+         Number of Observations          
+
+Number of Observations Read            96
+Number of Observations Used            96
+Number of Observations Not Used         0
+
+                 Iteration History                 
+
+Iteration  Evaluations  -2 Res Log Like   Criterion
+---------  -----------  ---------------  ----------
+        0            1     811.53828835            
+        1            1     740.95559416  0.00000000
+
+Convergence criteria met.
+
+
+Covariance Parameter Estimates
+
+Cov Parm  Subject   Estimate
+--------  --------  --------
+UN(1,1)   id          217.95
+Residual             90.9369
+
+          Fit Statistics          
+
+Statistic                    Value
+------------------------  --------
+-2 Res Log Likelihood        741.0
+AIC (Smaller is Better)      745.0
+AICC (Smaller is Better)     745.1
+BIC (Smaller is Better)      746.5
+
+Null Model Likelihood Ratio Test
+
+      DF  Chi-Square  Pr > ChiSq
+--------  ----------  ----------
+       1       70.58      <.0001
+
+                   Solution for Fixed Effects                    
+
+Effect     Estimate  Standard Error        DF   t Value  Pr > |t|
+---------  --------  --------------  --------  --------  --------
+Intercept   98.4621          4.2767        15     23.02    <.0001
+time        -0.5645          2.0324        78     -0.28    0.7819
+time*time    0.4297          0.3902        78      1.10    0.2742
+
+          Type 3 Tests of Fixed Effects          
+
+Effect       Num DF    Den DF   F Value    Pr > F
+---------  --------  --------  --------  --------
+time              1        78      0.08    0.7819
+time*time         1        78      1.21    0.2742
+
+The Jenner System                                                                 17:05 Thursday, December 3, 2026     9
+
+The Mixed Procedure
+           Model Information           
+
+Data Set                   FDAP.CLEANED
+Dependent Variable           PIAT_score
+Covariance Structure       Unstructured
+Subject Effect                       ID
+Estimation Method                  REML
+Residual Variance Method        Profile
+Fixed Effects SE Method     Model-Based
+Degrees of Freedom Method   Containment
+
+                                      Class Level Information                                      
+
+Class       Levels  Values                                                                         
+--------  --------  -------------------------------------------------------------------------------
+ID              16  1151 1773 1994 2330 3561 3901 5217 5510 5546 5671 5700 6306 6906 8612 8614 8909
+Sex              2  1 2                                                                            
+
+            Dimensions            
+
+Covariance Parameters            2
+Columns in X                     8
+Columns in Z per Subject         1
+Subjects                        16
+Max Obs per Subject              6
+
+         Number of Observations          
+
+Number of Observations Read            96
+Number of Observations Used            96
+Number of Observations Not Used         0
+
+                 Iteration History                 
+
+Iteration  Evaluations  -2 Res Log Like   Criterion
+---------  -----------  ---------------  ----------
+        0            1     781.28900079            
+        1            1     727.08577924  0.00000000
+
+Convergence criteria met.
+
+
+Covariance Parameter Estimates
+
+Cov Parm  Subject   Estimate
+--------  --------  --------
+UN(1,1)   id          164.24
+Residual             91.1764
+
+          Fit Statistics          
+
+Statistic                    Value
+------------------------  --------
+-2 Res Log Likelihood        727.1
+AIC (Smaller is Better)      731.1
+AICC (Smaller is Better)     731.2
+BIC (Smaller is Better)      732.6
+
+Null Model Likelihood Ratio Test
+
+      DF  Chi-Square  Pr > ChiSq
+--------  ----------  ----------
+       1       54.20      <.0001
+
+                           Solution for Fixed Effects                           
+
+Effect          Sex       Estimate  Standard Error        DF   t Value  Pr > |t|
+--------------  --------  --------  --------------  --------  --------  --------
+Intercept                  92.7966          5.3840        14     17.24    <.0001
+time                       -2.9043          4.5796        76     -0.63    0.5279
+time*time                   1.3108          2.2582        76      0.58    0.5633
+time*time*time             -0.1175          0.2965        76     -0.40    0.6931
+Sex             1          12.0357          7.2801        76      1.65    0.1024
+Sex             2                0               .         .         .         .
+Sex*time        1           1.4607          1.1413        76      1.28    0.2045
+Sex*time        2                0               .         .         .         .
+
+            Type 3 Tests of Fixed Effects             
+
+Effect            Num DF    Den DF   F Value    Pr > F
+--------------  --------  --------  --------  --------
+time                   1        76      0.23    0.6337
+time*time              1        76      0.34    0.5633
+time*time*time         1        76      0.16    0.6931
+Sex                    1        76      2.73    0.1024
+Sex*time               1        76      1.64    0.2045
+
+The Jenner System                                                                 17:05 Thursday, December 3, 2026    10
+
+The Mixed Procedure
+           Model Information           
+
+Data Set                   FDAP.CLEANED
+Dependent Variable           PIAT_score
+Covariance Structure       Unstructured
+Subject Effect                       ID
+Estimation Method                  REML
+Residual Variance Method        Profile
+Fixed Effects SE Method     Model-Based
+Degrees of Freedom Method   Containment
+
+                                         Class Level Information                                         
+
+Class             Levels  Values                                                                         
+--------------  --------  -------------------------------------------------------------------------------
+ID                    16  1151 1773 1994 2330 3561 3901 5217 5510 5546 5671 5700 6306 6906 8612 8614 8909
+Sex                    2  1 2                                                                            
+Race/ethnicity         3  1 2 4                                                                          
+income_cat             4  1 2 3 4                                                                        
+
+            Dimensions            
+
+Covariance Parameters            2
+Columns in X                    13
+Columns in Z per Subject         1
+Subjects                        16
+Max Obs per Subject              6
+
+         Number of Observations          
+
+Number of Observations Read            96
+Number of Observations Used            96
+Number of Observations Not Used         0
+
+                 Iteration History                 
+
+Iteration  Evaluations  -2 Res Log Like   Criterion
+---------  -----------  ---------------  ----------
+        0            1     720.82891134            
+        1            1     689.54809975  0.00000000
+
+Convergence criteria met.
+
+
+Covariance Parameter Estimates
+
+Cov Parm  Subject   Estimate
+--------  --------  --------
+UN(1,1)   id          117.68
+Residual             91.9320
+
+          Fit Statistics          
+
+Statistic                    Value
+------------------------  --------
+-2 Res Log Likelihood        689.5
+AIC (Smaller is Better)      693.5
+AICC (Smaller is Better)     693.7
+BIC (Smaller is Better)      695.1
+
+Null Model Likelihood Ratio Test
+
+      DF  Chi-Square  Pr > ChiSq
+--------  ----------  ----------
+       1       31.28      <.0001
+
+                                         Solution for Fixed Effects                                         
+
+Effect          Sex       Race_Ethnicity  income_cat  Estimate  Standard Error        DF   t Value  Pr > |t|
+--------------  --------  --------------  ----------  --------  --------------  --------  --------  --------
+Intercept                                               114.57         13.9129         9      8.23    <.0001
+time                                                   -2.1739          4.5627        77     -0.48    0.6351
+time*time                                               1.3108          2.2675        77      0.58    0.5649
+time*time*time                                         -0.1175          0.2978        77     -0.39    0.6943
+Race_Ethnicity            1                             4.0526         14.7312        77      0.28    0.7840
+Race_Ethnicity            2                             5.5175          9.8997        77      0.56    0.5789
+Race_Ethnicity            4                                  0               .         .         .         .
+income_cat                                1           -40.2982         16.0938        77     -2.50    0.0144
+income_cat                                2           -21.1272         13.4260        77     -1.57    0.1197
+income_cat                                3           -13.8728         13.4260        77     -1.03    0.3047
+income_cat                                4                  0               .         .         .         .
+Sex             1                                       9.0877          7.4835        77      1.21    0.2283
+Sex             2                                            0               .         .         .         .
+
+            Type 3 Tests of Fixed Effects             
+
+Effect            Num DF    Den DF   F Value    Pr > F
+--------------  --------  --------  --------  --------
+time                   1        77      0.23    0.6351
+time*time              1        77      0.33    0.5649
+time*time*time         1        77      0.16    0.6943
+Race_Ethnicity         2        77      0.17    0.8440
+income_cat             3        77      2.54    0.0628
+Sex                    1        77      1.47    0.2283
+
+The Jenner System                                                                 17:05 Thursday, December 3, 2026    11
+
+The REG Procedure
+                                                     Model: MODEL1                                                      
+                                             Dependent Variable: PIAT_score                                             
+
+Number of Observations Read        96
+Number of Observations Used        96
+
+                       Analysis of Variance                        
+
+                            Sum of      Mean
+Source                 DF   Squares      Square   F Value    Pr > F
+---------------  --------  --------  ----------  --------  --------
+Model                   5     12620  2523.99792     13.97    <.0001
+Error                  90     16265   180.72222                    
+Corrected Total        95     28885                                
+
+Root MSE            13.44330    R-Square            0.4369
+Dependent Mean     100.98958    Adj R-Sq            0.4056
+Coeff Var           13.31157
+
+                                                                                                                                                                                       
+NOTE: Model is not full rank. Least-squares solutions for the parameters are not unique. Some statistics will be misleading. A reported DF of 0 or B means that the estimate is biased.
+NOTE: The following parameters have been set to 0, since the variables are a linear combination of other variables as shown.                                                           
+mixed = 0                                                                                                                                                                              
+
+                                 Parameter Estimates                                 
+
+Variable         DF  Estimate  Standard Error   t Value  Pr > |t|  Variance Inflation
+---------  --------  --------  --------------  --------  --------  ------------------
+Intercept         1  77.58333         4.33881     17.88    <.0001                   0
+black             1   2.91667         6.99611      0.42    0.6777             1.52344
+hispanic          1  12.33333         3.88075      3.18    0.0020             1.21875
+mixed             0         0               .         .         .                   .
+income_2          1  20.87500         4.44595      4.70    <.0001             2.62500
+income_3          1  29.83333         5.13374      5.81    <.0001             2.62500
+income_4          1  48.25000         6.99611      6.90    <.0001             1.52344
+
