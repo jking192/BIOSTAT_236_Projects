@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_gcc_profile_mixed",
+  "source_file": "Data_Analysis_Project/DAP.sas",
+  "source_blob_sha": "01fce573fb2b4a5c9c99503dc94507b49d3274a8",
+  "source_commit": "209afca50a3584f594279b2df2122a84a98e17d4",
+  "notes": "GCC thickness longitudinal analysis: binning/lag steps, age bins, per-subject means and residuals, PROC MIXED time-trend and bent-line models. The CSV is inlined as datalines (first 6 subjects, 44 rows) and the libname points at WORK; gplot/macro-include sections omitted."
+}

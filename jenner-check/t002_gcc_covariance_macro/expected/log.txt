@@ -1,0 +1,216 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          ods graphics off; /* skip diagnostic plot files; the listing is what the bundle pins */
+NOTE: ODS Graphics is OFF.
+3
+4          libname dap "%sysfunc(pathname(work))";
+NOTE: Library DAP assigned path=/tmp/work/r_e8901b81acb542a39483c99940d64688/work/8df5fb9c-4da8-4fcb-96bd-6484f3433028.
+5
+6          data dap.gcc;
+7          	input id time GCC base_age;
+8          	datalines;
+53         ;
+54         run;
+NOTE: DATA DAP.GCC
+
+NOTE: Processing inline DATALINES (44 lines)
+
+NOTE: The data set DAP.GCC has 44 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+55
+56         * Covariance Matrix Test;
+57         %macro model(i,title,rr,what,type);
+58         title "&title";
+59         proc mixed method=reml covtest noclprint data= dap.gcc;
+60         class id;
+61         model gcc= time time*time / s;
+62         &rr &what / type=&type subject=id;
+63         ods output covparms=c&i fitstatistics=f&i dimensions=d&i;
+64         run;
+65
+66         data new&i (keep=descr value type model);
+67         format descr $30.;
+68         set c&i(rename=(covparm=descr estimate=value)) f&i d&i;
+69         if (index(descr,'Res')>0 or index(descr, 'm')>0) and index(descr,'CC')=0 and index(descr,'mm')=0;
+70         type="&title";
+71         model=&i;
+72         run;
+73
+74         proc sort data=new&i; by descr;run;
+75         %mend;
+76
+77         %model(1,RI, random, intercept,un);
+NOTE: PROC MIXED data=DAP.GCC
+
+NOTE: ODS OUTPUT: CovParms written to 'WORK.C1'.
+NOTE: ODS OUTPUT: FitStatistics written to 'WORK.F1'.
+NOTE: DATA WORK.NEW1
+
+
+NOTE: There were 2 observations read from the data set WORK.C1.
+NOTE: There were 4 observations read from the data set WORK.F1.
+NOTE: There were 5 observations read from the data set WORK.D1.
+NOTE: The data set WORK.NEW1 has 7 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=WORK.NEW1
+
+NOTE: There were 7 observations read from the data set WORK.NEW1.
+NOTE: The data set WORK.NEW1 has 7 observations and 4 variables.
+NOTE: PROC SORT statement used.
+78         %model(2,RIAS, random, intercept time,un);
+NOTE: PROC MIXED data=DAP.GCC
+
+NOTE: ODS OUTPUT: CovParms written to 'WORK.C2'.
+NOTE: ODS OUTPUT: FitStatistics written to 'WORK.F2'.
+NOTE: DATA WORK.NEW2
+
+
+NOTE: There were 4 observations read from the data set WORK.C2.
+NOTE: There were 4 observations read from the data set WORK.F2.
+NOTE: There were 5 observations read from the data set WORK.D2.
+NOTE: The data set WORK.NEW2 has 7 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=WORK.NEW2
+
+NOTE: There were 7 observations read from the data set WORK.NEW2.
+NOTE: The data set WORK.NEW2 has 7 observations and 4 variables.
+NOTE: PROC SORT statement used.
+79         %model(3, RIASAQ, random, intercept time time*time,un);
+NOTE: PROC MIXED data=DAP.GCC
+
+NOTE: ODS OUTPUT: CovParms written to 'WORK.C3'.
+NOTE: ODS OUTPUT: FitStatistics written to 'WORK.F3'.
+NOTE: DATA WORK.NEW3
+
+
+NOTE: There were 7 observations read from the data set WORK.C3.
+NOTE: There were 4 observations read from the data set WORK.F3.
+NOTE: There were 5 observations read from the data set WORK.D3.
+NOTE: The data set WORK.NEW3 has 7 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=WORK.NEW3
+
+NOTE: There were 7 observations read from the data set WORK.NEW3.
+NOTE: The data set WORK.NEW3 has 7 observations and 4 variables.
+NOTE: PROC SORT statement used.
+80         %model(4, Spatial-POW, repeated, , SP(POW)(time));
+NOTE: PROC MIXED data=DAP.GCC
+
+NOTE: ODS OUTPUT: CovParms written to 'WORK.C4'.
+NOTE: ODS OUTPUT: FitStatistics written to 'WORK.F4'.
+NOTE: DATA WORK.NEW4
+
+
+NOTE: There were 2 observations read from the data set WORK.C4.
+NOTE: There were 4 observations read from the data set WORK.F4.
+NOTE: There were 5 observations read from the data set WORK.D4.
+NOTE: The data set WORK.NEW4 has 7 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=WORK.NEW4
+
+NOTE: There were 7 observations read from the data set WORK.NEW4.
+NOTE: The data set WORK.NEW4 has 7 observations and 4 variables.
+NOTE: PROC SORT statement used.
+81         %macro nprme;
+82         %do i = 1 %to 4;
+83          new&i
+84          %end;
+85          %mend nprme;
+86
+87
+88          data newtotal;
+89          format type $10.;
+90          set %nprme;
+91          by type;
+92          if first.type then count=1;
+93          else count+1;
+94         run;
+NOTE: DATA WORK.NEWTOTAL
+
+WARNING: Multiple lengths were specified for the BY variable type by input data sets and LENGTH, FORMAT, INFORMAT, or ATTRIB statements. This may cause unexpected results.
+
+NOTE: There were 7 observations read from the data set WORK.NEW1.
+NOTE: There were 7 observations read from the data set WORK.NEW2.
+NOTE: There were 7 observations read from the data set WORK.NEW3.
+NOTE: There were 7 observations read from the data set WORK.NEW4.
+NOTE: The data set WORK.NEWTOTAL has 28 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.01 seconds
+  cpu   0.01 seconds
+95         proc print data=newtotal;run;
+NOTE: PROC PRINT data=WORK.NEWTOTAL
+
+NOTE: PROC PRINT completed: 28 observations printed, 5 variables
+
+NOTE: There were 28 observations read from the data set WORK.NEWTOTAL.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+96         proc freq data=newtotal;tables count;run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+97         proc sort data=newtotal;by model count;run;
+NOTE: PROC SORT data=WORK.NEWTOTAL
+
+NOTE: There were 28 observations read from the data set WORK.NEWTOTAL.
+NOTE: The data set WORK.NEWTOTAL has 28 observations and 5 variables.
+NOTE: PROC SORT statement used.
+98         proc transpose data=newtotal out=wide prefix=value;
+99         by model type;
+100        var value;
+101        id count;
+102        run;
+NOTE: PROC TRANSPOSE data=WORK.NEWTOTAL
+
+NOTE: The data set WORK.WIDE has 4 observations and 10 variables.
+103        data temp;
+104        set wide;
+105        parms=sum (of value4-value6);
+106        label parms='# Parameters';
+107        run;
+NOTE: DATA WORK.TEMP
+
+
+NOTE: There were 4 observations read from the data set WORK.WIDE.
+NOTE: The data set WORK.TEMP has 4 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+108        proc sort data=temp;by model;run;
+NOTE: PROC SORT data=WORK.TEMP
+
+NOTE: There were 4 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.TEMP has 4 observations and 11 variables.
+NOTE: PROC SORT statement used.
+109        proc print data=temp label;
+110        title 'Table';
+111        var model type value6 value1 value2 value3 value7;
+112        format value6 2.;
+113        label
+114        type = "Cov Model"
+115        value1='REML: -2 Res Log Likelihood'
+116        value2='AIC (smaller is better)'
+117        value3='BIC (smaller is better)'
+118        value4='Columns in X'
+119        value5='Columns in Z'
+120        value6='Covariance Parameters'
+121        value7='Residual';
+122        run;
+NOTE: PROC PRINT data=WORK.TEMP
+
+NOTE: PROC PRINT completed: 4 observations printed, 7 variables
+
+NOTE: There were 4 observations read from the data set WORK.TEMP.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

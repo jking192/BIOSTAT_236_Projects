@@ -1,0 +1,445 @@
+                                                   The Jenner System              17:05 Thursday, December 3, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        DAP.GCC                Observations          44
+                         Member Type          DATA                   Variables             4
+                         Engine               PARQUET                Indexes               0
+                         Created              12/03/2026 17:05:49    Deleted Observations  0
+                         Last Modified        12/03/2026 17:05:49    Compressed            NO
+                         Protection                                  Sorted                YES
+                         Data Set Type
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+ Filename           /tmp/work/r_1c91aa5f80854c0b9490b9458ed7ec68/work/01fb1770-8e63-46dc-9e80-87ee0e399939/gcc.parquet
+ Release Created    1.5.134
+ Host Created       LINUX
+ Inode Number       2858009
+ Access Permission  rw-r--r--
+ File Size (bytes)  3431
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                              #    Variable    Type    Len
+
+                                              4    base_age    Num       8
+                                              3    GCC         Num       8
+                                              1    id          Num       8
+                                              2    time        Num       8
+
+
+                                                    Sort Information
+
+                                            Sortedby                id time
+                                            Validated               YES
+                                            Character Set           ASCII
+
+
+                                                   The Jenner System              17:05 Thursday, December 3, 2026     2
+
+                                                               base_    adjusted_
+                                Obs    id      time     GCC     age        time       i
+
+                                  1     1    0.00000     94      75        0.0       4.5
+                                  2     1    0.67077     93      75        0.5       4.5
+                                  3     1    1.66735     95      75        1.5       4.5
+                                  4     1    2.66393     92      75        2.5       4.5
+                                  5     2    0.00000     68      76        0.0       4.5
+                                  6     2    0.57221     68      76        0.5       4.5
+                                  7     2    1.07050     67      76        1.0       4.5
+                                  8     2    2.08624     62      76        2.0       4.5
+                                  9     2    2.45038     61      76        2.5       4.5
+                                 10     2    3.14031     65      76        3.0       4.5
+                                 11     2    3.67693     61      76        3.5       4.5
+                                 12     3    0.00000     69      74        0.0       4.5
+                                 13     3    0.49555     69      74        0.5       4.5
+                                 14     3    1.03491     68      74        1.0       4.5
+                                 15     3    1.85626     69      74        2.0       4.5
+                                 16     3    2.35729     68      74        2.5       4.5
+                                 17     3    2.83641     69      74        3.0       4.5
+                                 18     3    3.32649     68      74        3.5       4.5
+                                 19     3    3.83025     67      74        4.0       4.5
+                                 20     4    0.00000     98      65        0.0       4.5
+                                 21     4    0.67899     94      65        0.5       4.5
+                                 22     4    1.49487     92      65        1.5       4.5
+                                 23     4    2.12731     95      65        2.0       4.5
+                                 24     4    2.52977     95      65        2.5       4.5
+                                 25     4    3.02806     95      65        3.0       4.5
+                                 26     4    3.52635     92      65        3.5       4.5
+                                 27     4    4.10130     90      65        4.0       4.5
+                                 28     5    0.00000     80      64        0.0       4.5
+                                 29     5    0.74743     75      64        1.0       4.5
+                                 30     5    1.28405     74      64        1.5       4.5
+                                 31     5    1.78234     72      64        2.0       4.5
+                                 32     5    2.25599     76      64        2.5       4.5
+                                 33     5    2.75975     72      64        3.0       4.5
+                                 34     5    3.52635     76      64        3.5       4.5
+                                 35     5    4.04381     73      64        4.0       4.5
+                                 36     6    0.00000    113      48        0.0       4.5
+                                 37     6    0.45996    109      48        0.5       4.5
+                                 38     6    0.95825    114      48        1.0       4.5
+                                 39     6    1.39904    113      48        1.5       4.5
+                                 40     6    1.95483    114      48        2.0       4.5
+                                 41     6    2.64476    114      48        2.5       4.5
+                                 42     6    3.14305    114      48        3.0       4.5
+                                 43     6    3.62218    114      48        3.5       4.5
+                                 44     6    4.12047    115      48        4.0       4.5
+
+
+                                                   The Jenner System              17:05 Thursday, December 3, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            age_bin        Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            <= 65 years          25       56.82            25        56.82
+                            > 65 years           19       43.18            44       100.00
+
+                                                   The Jenner System              17:05 Thursday, December 3, 2026     4
+
+                                                  The MEANS Procedure
+
+                                                Analysis Variable : GCC
+
+                                 N
+                         id    Obs     N            Mean         Std Dev         Minimum         Maximum
+               -----------------------------------------------------------------------------------------
+                          1      4     4      93.5000000       1.2909944      92.0000000      95.0000000
+
+                          2      7     7      64.5714286       3.2071349      61.0000000      68.0000000
+
+                          3      8     8      68.3750000       0.7440238      67.0000000      69.0000000
+
+                          4      8     8      93.8750000       2.4748737      90.0000000      98.0000000
+
+                          5      8     8      74.7500000       2.6592158      72.0000000      80.0000000
+
+                          6      9     9     113.3333333       1.7320508     109.0000000     115.0000000
+               -----------------------------------------------------------------------------------------
+
+
+                                                   The Jenner System              17:05 Thursday, December 3, 2026     5
+
+                                                            base_      mean_
+                             Obs    id      time     GCC     age     thickness    residual
+
+                               1     1    0.00000     94      75       93.500      0.50000
+                               2     1    0.67077     93      75       93.500     -0.50000
+                               3     1    1.66735     95      75       93.500      1.50000
+                               4     1    2.66393     92      75       93.500     -1.50000
+                               5     2    0.00000     68      76       64.571      3.42857
+                               6     2    0.57221     68      76       64.571      3.42857
+                               7     2    1.07050     67      76       64.571      2.42857
+                               8     2    2.08624     62      76       64.571     -2.57143
+                               9     2    2.45038     61      76       64.571     -3.57143
+                              10     2    3.14031     65      76       64.571      0.42857
+                              11     2    3.67693     61      76       64.571     -3.57143
+                              12     3    0.00000     69      74       68.375      0.62500
+                              13     3    0.49555     69      74       68.375      0.62500
+                              14     3    1.03491     68      74       68.375     -0.37500
+                              15     3    1.85626     69      74       68.375      0.62500
+                              16     3    2.35729     68      74       68.375     -0.37500
+                              17     3    2.83641     69      74       68.375      0.62500
+                              18     3    3.32649     68      74       68.375     -0.37500
+                              19     3    3.83025     67      74       68.375     -1.37500
+                              20     4    0.00000     98      65       93.875      4.12500
+                              21     4    0.67899     94      65       93.875      0.12500
+                              22     4    1.49487     92      65       93.875     -1.87500
+                              23     4    2.12731     95      65       93.875      1.12500
+                              24     4    2.52977     95      65       93.875      1.12500
+                              25     4    3.02806     95      65       93.875      1.12500
+                              26     4    3.52635     92      65       93.875     -1.87500
+                              27     4    4.10130     90      65       93.875     -3.87500
+                              28     5    0.00000     80      64       74.750      5.25000
+                              29     5    0.74743     75      64       74.750      0.25000
+                              30     5    1.28405     74      64       74.750     -0.75000
+                              31     5    1.78234     72      64       74.750     -2.75000
+                              32     5    2.25599     76      64       74.750      1.25000
+                              33     5    2.75975     72      64       74.750     -2.75000
+                              34     5    3.52635     76      64       74.750      1.25000
+                              35     5    4.04381     73      64       74.750     -1.75000
+                              36     6    0.00000    113      48      113.333     -0.33333
+                              37     6    0.45996    109      48      113.333     -4.33333
+                              38     6    0.95825    114      48      113.333      0.66667
+                              39     6    1.39904    113      48      113.333     -0.33333
+                              40     6    1.95483    114      48      113.333      0.66667
+                              41     6    2.64476    114      48      113.333      0.66667
+                              42     6    3.14305    114      48      113.333      0.66667
+                              43     6    3.62218    114      48      113.333      0.66667
+                              44     6    4.12047    115      48      113.333      1.66667
+
+
+                                                   The Jenner System              17:05 Thursday, December 3, 2026     6
+
+                                                  The Mixed Procedure
+                                                   Model Information           
+
+                                        Data Set                        DAP.GCC
+                                        Dependent Variable                  GCC
+                                        Covariance Structure       Unstructured
+                                        Subject Effect                       id
+                                        Estimation Method                  REML
+                                        Residual Variance Method        Profile
+                                        Fixed Effects SE Method     Model-Based
+                                        Degrees of Freedom Method   Containment
+
+                                                Class Level Information    
+
+                                            Class       Levels  Values     
+                                            --------  --------  -----------
+                                            id               6  1 2 3 4 5 6
+
+                                                       Dimensions            
+
+                                           Covariance Parameters            2
+                                           Columns in X                     2
+                                           Columns in Z per Subject         1
+                                           Subjects                         6
+                                           Max Obs per Subject              9
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            44
+                                       Number of Observations Used            44
+                                       Number of Observations Not Used         0
+
+                                                   Iteration History                 
+
+                                  Iteration  Evaluations  -2 Res Log Like   Criterion
+                                  ---------  -----------  ---------------  ----------
+                                          0            1     372.14370803            
+                                          1            1     253.92336242  0.12183254
+                                          2            1     233.99518116  0.05911511
+                                          3            1     225.16325562  0.02474604
+                                          4            1     221.65506334  0.00830932
+                                          5            1     220.53119624  0.00174081
+                                          6            1     220.31102297  0.00012734
+                                          7            1     220.29625058  0.00000093
+                                          8            1     220.29614781  0.00000000
+
+                                               Convergence criteria met.
+
+
+                                             Covariance Parameter Estimates                 
+
+                            Cov Parm  Subject   Estimate  Standard Error   Z Value    Pr > Z
+                            --------  --------  --------  --------------  --------  --------
+                            UN(1,1)   id          349.77          221.56      1.58    0.0572
+                            Residual              4.3005          0.9998      4.30    <.0001
+
+                                                     Fit Statistics          
+
+                                           Statistic                    Value
+                                           ------------------------  --------
+                                           -2 Res Log Likelihood        220.3
+                                           AIC (Smaller is Better)      224.3
+                                           AICC (Smaller is Better)     224.6
+                                           BIC (Smaller is Better)      223.9
+
+                                            Null Model Likelihood Ratio Test
+
+                                                  DF  Chi-Square  Pr > ChiSq
+                                            --------  ----------  ----------
+                                                   1      151.85      <.0001
+
+                                              Solution for Fixed Effects                    
+
+                           Effect     Estimate  Standard Error        DF   t Value  Pr > |t|
+                           ---------  --------  --------------  --------  --------  --------
+                           Intercept   85.9091          7.6559         5     11.22    <.0001
+                           time        -0.6218          0.2443        37     -2.54    0.0152
+
+                                             Type 3 Tests of Fixed Effects          
+
+                                    Effect      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    time             1        37      6.48    0.0152
+
+                                                   The Jenner System              17:05 Thursday, December 3, 2026     7
+
+                                                  The Mixed Procedure
+                                                   Model Information           
+
+                                        Data Set                        DAP.GCC
+                                        Dependent Variable                  GCC
+                                        Covariance Structure       Unstructured
+                                        Subject Effect                       id
+                                        Estimation Method                  REML
+                                        Residual Variance Method        Profile
+                                        Fixed Effects SE Method     Model-Based
+                                        Degrees of Freedom Method   Containment
+
+                                                Class Level Information    
+
+                                            Class       Levels  Values     
+                                            --------  --------  -----------
+                                            id               6  1 2 3 4 5 6
+
+                                                       Dimensions            
+
+                                           Covariance Parameters            2
+                                           Columns in X                     3
+                                           Columns in Z per Subject         1
+                                           Subjects                         6
+                                           Max Obs per Subject              9
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            44
+                                       Number of Observations Used            44
+                                       Number of Observations Not Used         0
+
+                                                   Iteration History                 
+
+                                  Iteration  Evaluations  -2 Res Log Like   Criterion
+                                  ---------  -----------  ---------------  ----------
+                                          0            1     368.84598281            
+                                          1            1     253.67884731  0.11948039
+                                          2            1     234.15530633  0.05779222
+                                          3            1     225.51840904  0.02404578
+                                          4            1     222.10670257  0.00798606
+                                          5            1     221.02595289  0.00163582
+                                          6            1     220.81912317  0.00011392
+                                          7            1     220.80590868  0.00000075
+                                          8            1     220.80582575  0.00000000
+
+                                               Convergence criteria met.
+
+
+                                             Covariance Parameter Estimates
+
+                                             Cov Parm  Subject   Estimate
+                                             --------  --------  --------
+                                             UN(1,1)   id          349.24
+                                             Residual              4.3283
+
+                                                     Fit Statistics          
+
+                                           Statistic                    Value
+                                           ------------------------  --------
+                                           -2 Res Log Likelihood        220.8
+                                           AIC (Smaller is Better)      224.8
+                                           AICC (Smaller is Better)     225.1
+                                           BIC (Smaller is Better)      224.4
+
+                                            Null Model Likelihood Ratio Test
+
+                                                  DF  Chi-Square  Pr > ChiSq
+                                            --------  ----------  ----------
+                                                   1      148.04      <.0001
+
+                                              Solution for Fixed Effects                    
+
+                           Effect     Estimate  Standard Error        DF   t Value  Pr > |t|
+                           ---------  --------  --------------  --------  --------  --------
+                           Intercept   86.3011          7.6633         5     11.26    <.0001
+                           time        -1.3416          0.8562        36     -1.57    0.1259
+                           time*time    0.1847          0.2105        36      0.88    0.3861
+
+                                             Type 3 Tests of Fixed Effects          
+
+                                   Effect       Num DF    Den DF   F Value    Pr > F
+                                   ---------  --------  --------  --------  --------
+                                   time              1        36      2.45    0.1259
+                                   time*time         1        36      0.77    0.3861
+
+                                                   The Jenner System              17:05 Thursday, December 3, 2026     8
+
+                                                  The Mixed Procedure
+                                                   Model Information              
+
+                                     Data Set                   WORK.GCC_BENT_LINE
+                                     Dependent Variable                        GCC
+                                     Covariance Structure             Unstructured
+                                     Subject Effect                             id
+                                     Estimation Method                        REML
+                                     Residual Variance Method              Profile
+                                     Fixed Effects SE Method           Model-Based
+                                     Degrees of Freedom Method         Containment
+
+                                                Class Level Information    
+
+                                            Class       Levels  Values     
+                                            --------  --------  -----------
+                                            id               6  1 2 3 4 5 6
+
+                                                       Dimensions            
+
+                                           Covariance Parameters            4
+                                           Columns in X                     4
+                                           Columns in Z per Subject         2
+                                           Subjects                         6
+                                           Max Obs per Subject              9
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            44
+                                       Number of Observations Used            44
+                                       Number of Observations Not Used         0
+
+                                                   Iteration History                 
+
+                                  Iteration  Evaluations  -2 Res Log Like   Criterion
+                                  ---------  -----------  ---------------  ----------
+                                          0            1     359.73781631            
+                                          1            1     250.97364624  0.23407495
+                                          2            1     234.37744753  0.10905106
+                                          3            1     217.94820043  0.04888701
+                                          4            1     215.11358743  0.04416400
+                                          5            1     209.15862645  0.01714618
+                                          6            1     206.92993064  0.00487539
+                                          7            1     206.32813757  0.00071559
+                                          8            1     206.24652148  0.00002382
+                                          9            1     206.24400633  0.00000003
+                                         10            1     206.24400297  0.00000000
+
+                                               Convergence criteria met.
+
+
+                                             Covariance Parameter Estimates                 
+
+                            Cov Parm  Subject   Estimate  Standard Error   Z Value      Pr Z
+                            --------  --------  --------  --------------  --------  --------
+                            UN(1,1)   id          305.08          193.74      1.57    0.0577
+                            UN(2,1)   id         11.2940          8.8745      1.27    0.2031
+                            UN(2,2)   id          0.6708          0.5732      1.17    0.1209
+                            Residual              3.0493          0.7780      3.92    <.0001
+
+                                                     Fit Statistics          
+
+                                           Statistic                    Value
+                                           ------------------------  --------
+                                           -2 Res Log Likelihood        206.2
+                                           AIC (Smaller is Better)      214.2
+                                           AICC (Smaller is Better)     215.4
+                                           BIC (Smaller is Better)      213.4
+
+                                            Null Model Likelihood Ratio Test
+
+                                                  DF  Chi-Square  Pr > ChiSq
+                                            --------  ----------  ----------
+                                                   3      153.49      <.0001
+
+                                             Type 3 Tests of Fixed Effects          
+
+                                   Effect       Num DF    Den DF   F Value    Pr > F
+                                   ---------  --------  --------  --------  --------
+                                   time              1         5      1.01    0.3609
+                                   time*time         1         5      1.21    0.3208
+                                   month18           1        30      2.02    0.1658
+
+                                                   The Jenner System              17:05 Thursday, December 3, 2026     9
+
+                                       Obs    Descr                        Value
+
+                                        1     -2 Res Log Likelihood       206.244
+                                        2     AIC (Smaller is Better)     214.244
+                                        3     AICC (Smaller is Better)    215.387
+                                        4     BIC (Smaller is Better)     213.411
+

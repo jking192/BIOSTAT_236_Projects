@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_gcc_covariance_macro",
+  "source_file": "Data_Analysis_Project/DAP.sas",
+  "source_blob_sha": "01fce573fb2b4a5c9c99503dc94507b49d3274a8",
+  "source_commit": "209afca50a3584f594279b2df2122a84a98e17d4",
+  "notes": "The %model covariance-structure macro and the four calls from DAP.sas (RI, RIAS, RIASAQ, spatial POW), with the comparison table. CSV inlined as datalines (44 rows), libname points at WORK."
+}

@@ -1,0 +1,192 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          ods graphics off; /* skip diagnostic plot files; the listing is what the bundle pins */
+NOTE: ODS Graphics is OFF.
+3
+4          libname dap "%sysfunc(pathname(work))";
+NOTE: Library DAP assigned path=/tmp/work/r_1c91aa5f80854c0b9490b9458ed7ec68/work/01fb1770-8e63-46dc-9e80-87ee0e399939.
+5
+6          data dap.gcc;
+7          	input id time GCC base_age;
+8          	datalines;
+53         ;
+54         run;
+NOTE: DATA DAP.GCC
+
+NOTE: Processing inline DATALINES (44 lines)
+
+NOTE: The data set DAP.GCC has 44 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+55
+56         proc sort data = dap.gcc;
+57         	by id time;
+58         run;
+NOTE: PROC SORT data=DAP.GCC
+
+NOTE: There were 44 observations read from the data set DAP.GCC.
+NOTE: The data set DAP.GCC has 44 observations and 4 variables.
+NOTE: PROC SORT statement used.
+59         PROC CONTENTS DATA=dap.gcc; RUN;
+NOTE: PROC CONTENTS data=DAP.GCC
+
+60         data dap.gcc_binned;
+61         	set dap.gcc;
+62         	if time = 0 then adjusted_time = 0;
+63         	do i = 0.5 to 4 by 0.5;
+64         		if time < i +.255 AND time > i -.255 then adjusted_time = i;
+65         	end;
+66         run;
+NOTE: DATA DAP.GCC_BINNED
+
+
+NOTE: There were 44 observations read from the data set DAP.GCC.
+NOTE: The data set DAP.GCC_BINNED has 44 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+67         data gcc_binned_updated;
+68         	set dap.gcc_binned;
+69         	by id adjusted_time;
+70         	if lag1(adjusted_time) = adjusted_time then adjusted_time = adjusted_time+0.5;
+71         	if lag1(adjusted_time) = adjusted_time then adjusted_time = adjusted_time+0.5;
+72         	if lag1(adjusted_time) = adjusted_time then adjusted_time = adjusted_time+0.5;
+73         	if lag1(adjusted_time) = adjusted_time then adjusted_time = adjusted_time+0.5;
+74         	if lag1(adjusted_time) = adjusted_time then adjusted_time = adjusted_time+0.5;
+75         	if adjusted_time = 4.5 then delete;
+76         run;
+NOTE: DATA WORK.GCC_BINNED_UPDATED
+
+
+NOTE: There were 44 observations read from the data set DAP.GCC_BINNED.
+NOTE: The data set WORK.GCC_BINNED_UPDATED has 44 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+77         proc print data = gcc_binned_updated;
+78         run;
+NOTE: PROC PRINT data=WORK.GCC_BINNED_UPDATED
+
+NOTE: PROC PRINT completed: 44 observations printed, 6 variables
+
+NOTE: There were 44 observations read from the data set WORK.GCC_BINNED_UPDATED.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+79
+80         data gcc_age;
+81         	set dap.gcc;
+82         	if base_age <= 65 then age_bin = 1;
+83         	else age_bin = 2;
+84         run;
+NOTE: DATA WORK.GCC_AGE
+
+
+NOTE: There were 44 observations read from the data set DAP.GCC.
+NOTE: The data set WORK.GCC_AGE has 44 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+85         proc format;
+86         	value bin
+87         	1 = "<= 65 years"
+88         	2 = "> 65 years";
+89         run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT bin defined (2 ranges).
+90         proc freq data = gcc_age;
+91         	table age_bin;
+92         	format age_bin bin.;
+93         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+94
+95         proc means data = dap.gcc NWAY;
+96         	class id;
+97         	var gcc;
+98         	output OUT = means  (drop = _TYPE_ _FREQ_) mean = mean_thickness;
+99         run;
+NOTE: PROC MEANS
+NOTE: Output dataset WORK.MEANS has 6 observations and 2 variables.
+NOTE: PROC MEANS statement used.
+100        proc sort data = dap.gcc;
+101        	by id;
+102        run;
+NOTE: PROC SORT data=DAP.GCC
+
+NOTE: There were 44 observations read from the data set DAP.GCC.
+NOTE: The data set DAP.GCC has 44 observations and 4 variables.
+NOTE: PROC SORT statement used.
+103        data gcc_plot;
+104        	merge dap.gcc means;
+105        	by id;
+106        	residual = gcc - mean_thickness;
+107        run;
+NOTE: DATA WORK.GCC_PLOT
+
+
+NOTE: There were 44 observations read from the data set DAP.GCC.
+NOTE: There were 6 observations read from the data set WORK.MEANS.
+NOTE: The data set WORK.GCC_PLOT has 44 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+108        proc print data = gcc_plot;
+109        run;
+NOTE: PROC PRINT data=WORK.GCC_PLOT
+
+NOTE: PROC PRINT completed: 44 observations printed, 6 variables
+
+NOTE: There were 44 observations read from the data set WORK.GCC_PLOT.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+110
+111        *Time Trend Test;
+112        proc mixed data = dap.gcc method = reml covtest;
+113        	class id;
+114        	model gcc = time/s;
+115        	random intercept/ type = un sub = id;
+116        run;
+NOTE: PROC MIXED data=DAP.GCC
+
+117        proc mixed data = dap.gcc method = reml;
+118        	class id;
+119        	model gcc = time time*time/s;
+120        	random intercept/ type = un sub = id;
+121        run;
+NOTE: PROC MIXED data=DAP.GCC
+
+122        data gcc_bent_line;
+123        	set dap.gcc;
+124        	month18 = max(0, time -1.5);
+125        run;
+NOTE: DATA WORK.GCC_BENT_LINE
+
+
+NOTE: There were 44 observations read from the data set DAP.GCC.
+NOTE: The data set WORK.GCC_BENT_LINE has 44 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+126        proc mixed data = gcc_bent_line method = reml covtest;
+127        	class id;
+128        	model gcc = time time*time month18;
+129        	random intercept time/ type = un sub = id;
+130        	ods output fitstatistics = test;
+131        run;
+NOTE: PROC MIXED data=WORK.GCC_BENT_LINE
+
+NOTE: ODS OUTPUT: FitStatistics written to 'WORK.TEST'.
+132        proc print data = test;
+133        run;
+NOTE: PROC PRINT data=WORK.TEST
+
+NOTE: PROC PRINT completed: 4 observations printed, 2 variables
+
+NOTE: There were 4 observations read from the data set WORK.TEST.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

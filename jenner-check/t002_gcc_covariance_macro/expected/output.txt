@@ -1,0 +1,404 @@
+                                                           RI                     17:05 Thursday, December 3, 2026     1
+
+                                                  The Mixed Procedure
+                                                   Model Information           
+
+                                        Data Set                        DAP.GCC
+                                        Dependent Variable                  GCC
+                                        Covariance Structure       Unstructured
+                                        Subject Effect                       id
+                                        Estimation Method                  REML
+                                        Residual Variance Method        Profile
+                                        Fixed Effects SE Method     Model-Based
+                                        Degrees of Freedom Method   Containment
+
+                                                       Dimensions            
+
+                                           Covariance Parameters            2
+                                           Columns in X                     3
+                                           Columns in Z per Subject         1
+                                           Subjects                         6
+                                           Max Obs per Subject              9
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            44
+                                       Number of Observations Used            44
+                                       Number of Observations Not Used         0
+
+                                                   Iteration History                 
+
+                                  Iteration  Evaluations  -2 Res Log Like   Criterion
+                                  ---------  -----------  ---------------  ----------
+                                          0            1     368.84598281            
+                                          1            1     253.67884731  0.11948039
+                                          2            1     234.15530633  0.05779222
+                                          3            1     225.51840904  0.02404578
+                                          4            1     222.10670257  0.00798606
+                                          5            1     221.02595289  0.00163582
+                                          6            1     220.81912317  0.00011392
+                                          7            1     220.80590868  0.00000075
+                                          8            1     220.80582575  0.00000000
+
+                                               Convergence criteria met.
+
+
+                                             Covariance Parameter Estimates                 
+
+                            Cov Parm  Subject   Estimate  Standard Error   Z Value    Pr > Z
+                            --------  --------  --------  --------------  --------  --------
+                            UN(1,1)   id          349.24          221.23      1.58    0.0572
+                            Residual              4.3283          1.0202      4.24    <.0001
+
+                                                     Fit Statistics          
+
+                                           Statistic                    Value
+                                           ------------------------  --------
+                                           -2 Res Log Likelihood        220.8
+                                           AIC (Smaller is Better)      224.8
+                                           AICC (Smaller is Better)     225.1
+                                           BIC (Smaller is Better)      224.4
+
+                                            Null Model Likelihood Ratio Test
+
+                                                  DF  Chi-Square  Pr > ChiSq
+                                            --------  ----------  ----------
+                                                   1      148.04      <.0001
+
+                                              Solution for Fixed Effects                    
+
+                           Effect     Estimate  Standard Error        DF   t Value  Pr > |t|
+                           ---------  --------  --------------  --------  --------  --------
+                           Intercept   86.3011          7.6633         5     11.26    <.0001
+                           time        -1.3416          0.8562        36     -1.57    0.1259
+                           time*time    0.1847          0.2105        36      0.88    0.3861
+
+                                             Type 3 Tests of Fixed Effects          
+
+                                   Effect       Num DF    Den DF   F Value    Pr > F
+                                   ---------  --------  --------  --------  --------
+                                   time              1        36      2.45    0.1259
+                                   time*time         1        36      0.77    0.3861
+
+                                                          RIAS                    17:05 Thursday, December 3, 2026     2
+
+                                                  The Mixed Procedure
+                                                   Model Information           
+
+                                        Data Set                        DAP.GCC
+                                        Dependent Variable                  GCC
+                                        Covariance Structure       Unstructured
+                                        Subject Effect                       id
+                                        Estimation Method                  REML
+                                        Residual Variance Method        Profile
+                                        Fixed Effects SE Method     Model-Based
+                                        Degrees of Freedom Method   Containment
+
+                                                       Dimensions            
+
+                                           Covariance Parameters            4
+                                           Columns in X                     3
+                                           Columns in Z per Subject         2
+                                           Subjects                         6
+                                           Max Obs per Subject              9
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            44
+                                       Number of Observations Used            44
+                                       Number of Observations Not Used         0
+
+                                                   Iteration History                 
+
+                                  Iteration  Evaluations  -2 Res Log Like   Criterion
+                                  ---------  -----------  ---------------  ----------
+                                          0            1     368.84598281            
+                                          1            1     256.68612449  0.22820936
+                                          2            1     239.99605124  0.10569682
+                                          3            1     223.69581701  0.04722650
+                                          4            1     220.94124857  0.04271607
+                                          5            1     215.06503565  0.01665278
+                                          6            1     212.84649853  0.00466745
+                                          7            1     212.25439235  0.00067757
+                                          8            1     212.17496336  0.00002208
+                                          9            1     212.17256656  0.00000003
+                                         10            1     212.17256349  0.00000000
+
+                                               Convergence criteria met.
+
+
+                                             Covariance Parameter Estimates                 
+
+                            Cov Parm  Subject   Estimate  Standard Error   Z Value      Pr Z
+                            --------  --------  --------  --------------  --------  --------
+                            UN(1,1)   id          304.72          193.54      1.57    0.0577
+                            UN(2,1)   id         10.9196          8.6798      1.26    0.2084
+                            UN(2,2)   id          0.6370          0.5563      1.15    0.1261
+                            Residual              3.1477          0.7902      3.98    <.0001
+
+                                                     Fit Statistics          
+
+                                           Statistic                    Value
+                                           ------------------------  --------
+                                           -2 Res Log Likelihood        212.2
+                                           AIC (Smaller is Better)      220.2
+                                           AICC (Smaller is Better)     221.3
+                                           BIC (Smaller is Better)      219.3
+
+                                            Null Model Likelihood Ratio Test
+
+                                                  DF  Chi-Square  Pr > ChiSq
+                                            --------  ----------  ----------
+                                                   3      156.67      <.0001
+
+                                              Solution for Fixed Effects                    
+
+                           Effect     Estimate  Standard Error        DF   t Value  Pr > |t|
+                           ---------  --------  --------------  --------  --------  --------
+                           Intercept   86.3042          7.1530         5     12.07    <.0001
+                           time        -1.2109          0.8031         5     -1.51    0.1920
+                           time*time    0.1399          0.1822         5      0.77    0.4772
+
+                                             Type 3 Tests of Fixed Effects          
+
+                                   Effect       Num DF    Den DF   F Value    Pr > F
+                                   ---------  --------  --------  --------  --------
+                                   time              1         5      2.27    0.1920
+                                   time*time         1         5      0.59    0.4772
+
+                                                         RIASAQ                   17:05 Thursday, December 3, 2026     3
+
+                                                  The Mixed Procedure
+                                                   Model Information           
+
+                                        Data Set                        DAP.GCC
+                                        Dependent Variable                  GCC
+                                        Covariance Structure       Unstructured
+                                        Subject Effect                       id
+                                        Estimation Method                  REML
+                                        Residual Variance Method        Profile
+                                        Fixed Effects SE Method     Model-Based
+                                        Degrees of Freedom Method   Containment
+
+                                                       Dimensions            
+
+                                           Covariance Parameters            7
+                                           Columns in X                     3
+                                           Columns in Z per Subject         3
+                                           Subjects                         6
+                                           Max Obs per Subject              9
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            44
+                                       Number of Observations Used            44
+                                       Number of Observations Not Used         0
+
+                                                   Iteration History                 
+
+                                  Iteration  Evaluations  -2 Res Log Like   Criterion
+                                  ---------  -----------  ---------------  ----------
+                                          0            1     368.84598281            
+                                          1            1     271.44709237  0.24139307
+                                          2            1     259.94380498  0.19734866
+                                          3            1     252.83112000  0.19318312
+                                          4            1     246.90138343  0.22685441
+                                          5            1     240.83284971  0.12546055
+                                          6            1     222.60122677  0.04986407
+                                          7            1     222.26220157  0.05831249
+                                          8            1     222.06909762  0.05395758
+                                          9            1     214.58326156  0.02104125
+                                         10            1     211.77292277  0.00640833
+                                         11            1     210.95378953  0.00113363
+                                         12            1     210.81918350  0.00005685
+                                         13            1     210.81297355  0.00000018
+                                         14            1     210.81295402  0.00000000
+
+                                               Convergence criteria met.
+
+
+                                             Covariance Parameter Estimates                 
+
+                            Cov Parm  Subject   Estimate  Standard Error   Z Value      Pr Z
+                            --------  --------  --------  --------------  --------  --------
+                            UN(1,1)   id          288.70          183.88      1.57    0.0582
+                            UN(2,1)   id         24.9837         20.8796      1.20    0.2315
+                            UN(2,2)   id          2.7428          3.2327      0.85    0.1981
+                            UN(3,1)   id         -3.6663          3.9094     -0.94    0.3483
+                            UN(3,2)   id         -0.3648          0.5525     -0.66    0.5090
+                            UN(3,3)   id         0.05045         0.09166      0.55    0.2910
+                            Residual              3.0022          0.7548      3.98    <.0001
+
+                                                     Fit Statistics          
+
+                                           Statistic                    Value
+                                           ------------------------  --------
+                                           -2 Res Log Likelihood        210.8
+                                           AIC (Smaller is Better)      224.8
+                                           AICC (Smaller is Better)     228.2
+                                           BIC (Smaller is Better)      223.4
+
+                                            Null Model Likelihood Ratio Test
+
+                                                  DF  Chi-Square  Pr > ChiSq
+                                            --------  ----------  ----------
+                                                   6      158.03      <.0001
+
+                                              Solution for Fixed Effects                    
+
+                           Effect     Estimate  Standard Error        DF   t Value  Pr > |t|
+                           ---------  --------  --------------  --------  --------  --------
+                           Intercept   86.3347          6.9626         5     12.40    <.0001
+                           time        -1.2869          0.9846         5     -1.31    0.2481
+                           time*time    0.1641          0.1995         5      0.82    0.4482
+
+                                             Type 3 Tests of Fixed Effects          
+
+                                   Effect       Num DF    Den DF   F Value    Pr > F
+                                   ---------  --------  --------  --------  --------
+                                   time              1         5      1.71    0.2481
+                                   time*time         1         5      0.68    0.4482
+
+                                                      Spatial-POW                 17:05 Thursday, December 3, 2026     4
+
+                                                  The Mixed Procedure
+                                                   Model Information            
+
+                                       Data Set                          DAP.GCC
+                                       Dependent Variable                    GCC
+                                       Covariance Structure        Spatial Power
+                                       Subject Effect                         id
+                                       Estimation Method                    REML
+                                       Residual Variance Method          Profile
+                                       Fixed Effects SE Method       Model-Based
+                                       Degrees of Freedom Method  Between-Within
+
+                                                      Dimensions           
+
+                                            Covariance Parameters         2
+                                            Columns in X                  3
+                                            Columns in Z                  0
+                                            Subjects                      6
+                                            Max Obs per Subject           9
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            44
+                                       Number of Observations Used            44
+                                       Number of Observations Not Used         0
+
+                                                   Iteration History                 
+
+                                  Iteration  Evaluations  -2 Res Log Like   Criterion
+                                  ---------  -----------  ---------------  ----------
+                                          0            1     368.84598281            
+                                          1            1     286.78728198  1.75741976
+                                          2            1     278.75283704  4.53025691
+                                          3            2     260.72102847  0.46352746
+                                          4            1     221.08352479  0.02079887
+                                          5            1     220.30401308  0.00692873
+                                          6            1     219.46194478  0.00022940
+                                          7            1     219.43610722  0.00000039
+                                          8            1     219.43606463  0.00000000
+
+                                               Convergence criteria met.
+
+
+                                             Covariance Parameter Estimates                 
+
+                            Cov Parm  Subject   Estimate  Standard Error   Z Value    Pr > Z
+                            --------  --------  --------  --------------  --------  --------
+                            SP(POW)   id          0.9851        0.009761    100.92    <.0001
+                            Residual              358.17          220.23      1.63    0.0519
+
+                                                     Fit Statistics          
+
+                                           Statistic                    Value
+                                           ------------------------  --------
+                                           -2 Res Log Likelihood        219.4
+                                           AIC (Smaller is Better)      223.4
+                                           AICC (Smaller is Better)     223.8
+                                           BIC (Smaller is Better)      223.0
+
+                                            Null Model Likelihood Ratio Test
+
+                                                  DF  Chi-Square  Pr > ChiSq
+                                            --------  ----------  ----------
+                                                   1      149.41      <.0001
+
+                                              Solution for Fixed Effects                    
+
+                           Effect     Estimate  Standard Error        DF   t Value  Pr > |t|
+                           ---------  --------  --------------  --------  --------  --------
+                           Intercept   86.9997          7.7262         5     11.26    <.0001
+                           time        -1.5616          1.3677        36     -1.14    0.2611
+                           time*time    0.1298          0.3109        36      0.42    0.6789
+
+                                             Type 3 Tests of Fixed Effects          
+
+                                   Effect       Num DF    Den DF   F Value    Pr > F
+                                   ---------  --------  --------  --------  --------
+                                   time              1        36      1.30    0.2611
+                                   time*time         1        36      0.17    0.6789
+
+                                                      Spatial-POW                 17:05 Thursday, December 3, 2026     5
+
+                    Obs    type          descr                              value     model    count
+
+                      1    RI            -2 Res Log Likelihood             220.806      1        1
+                      2    RI            AIC (Smaller is Better)           224.806      1        2
+                      3    RI            BIC (Smaller is Better)           224.389      1        3
+                      4    RI            Columns in X                        3.000      1        4
+                      5    RI            Columns in Z per Subject            1.000      1        5
+                      6    RI            Covariance Parameters               2.000      1        6
+                      7    RI            Residual                            4.328      1        7
+                      8    RIAS          -2 Res Log Likelihood             212.173      2        1
+                      9    RIAS          AIC (Smaller is Better)           220.173      2        2
+                     10    RIAS          BIC (Smaller is Better)           219.340      2        3
+                     11    RIAS          Columns in X                        3.000      2        4
+                     12    RIAS          Columns in Z per Subject            2.000      2        5
+                     13    RIAS          Covariance Parameters               4.000      2        6
+                     14    RIAS          Residual                            3.148      2        7
+                     15    RIASAQ        -2 Res Log Likelihood             210.813      3        1
+                     16    RIASAQ        AIC (Smaller is Better)           224.813      3        2
+                     17    RIASAQ        BIC (Smaller is Better)           223.355      3        3
+                     18    RIASAQ        Columns in X                        3.000      3        4
+                     19    RIASAQ        Columns in Z per Subject            3.000      3        5
+                     20    RIASAQ        Covariance Parameters               7.000      3        6
+                     21    RIASAQ        Residual                            3.002      3        7
+                     22    Spatial-PO    -2 Res Log Likelihood             219.436      4        1
+                     23    Spatial-PO    AIC (Smaller is Better)           223.436      4        2
+                     24    Spatial-PO    BIC (Smaller is Better)           223.020      4        3
+                     25    Spatial-PO    Columns in X                        3.000      4        4
+                     26    Spatial-PO    Columns in Z                        0.000      4        5
+                     27    Spatial-PO    Covariance Parameters               2.000      4        6
+                     28    Spatial-PO    Residual                          358.167      4        7
+
+
+                                                      Spatial-POW                 17:05 Thursday, December 3, 2026     6
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                               count    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                                   1           4       14.29             4        14.29
+                                   2           4       14.29             8        28.57
+                                   3           4       14.29            12        42.86
+                                   4           4       14.29            16        57.14
+                                   5           4       14.29            20        71.43
+                                   6           4       14.29            24        85.71
+                                   7           4       14.29            28       100.00
+
+                                                         Table                    17:05 Thursday, December 3, 2026     7
+
+                                                                            AIC         BIC
+                                                            REML: -2     (smaller    (smaller
+                                             Covariance      Res Log        is          is
+               Obs    model    Cov Model     Parameters    Likelihood     better)     better)    Residual
+
+                1       1      RI                 2          220.806      224.806     224.389       4.328
+                2       2      RIAS               4          212.173      220.173     219.340       3.148
+                3       3      RIASAQ             7          210.813      224.813     223.355       3.002
+                4       4      Spatial-PO         2          219.436      223.436     223.020     358.167
+
